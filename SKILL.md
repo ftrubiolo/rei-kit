@@ -1,11 +1,27 @@
 ---
 name: rei-kit
-description: Personal style guide, favorite fonts, design tokens, and shared UI patterns for rei's personal projects and apps. Use when designing, styling, or building personal apps, or when the user asks to apply rei-kit or their personal style.
+description: Personal style guide, Graphite & Rose Paper palettes, favorite fonts, and shared Android/UI patterns for rei's personal apps. Apply when explicitly requested ("rei-kit", "my style/theme/fonts/Android patterns"), when starting a new personal app or tool with no existing design system, or when extending an app already using rei-kit. Do NOT apply to work/client/team repos, open-source contributions, projects with an existing design system, or non-UI edits.
 ---
 
 # rei-kit
 
 Personal design language, favorite fonts, tokens, and shared app patterns for `rei`'s projects.
+
+## When to Apply
+
+**Apply `rei-kit` when:**
+- **Explicitly requested:** The user mentions `rei-kit`, *"my style"*, *"my theme"*, *"my fonts"*, or *"my Android patterns"*.
+- **New personal apps or tools (from scratch):** Starting a brand-new personal Android, web, or desktop project with no existing theme or design system.
+- **Apps already on `rei-kit`:** Adding screens, settings, navigation, or polish to a personal app that already follows `rei-kit` conventions.
+- **Selectively when helpful:** It is fine to apply only the relevant slice (for example, only `tokens` for a small tool, or only [patterns/ANDROID.md](patterns/ANDROID.md) chrome while keeping a project-specific accent).
+
+**Do NOT apply `rei-kit` when:**
+- **Work, client, or team repos:** Employer/client codebases, shared team apps, or third-party open-source contributions (unless explicitly asked).
+- **Projects with an existing design system or distinct aesthetic:** Never silently override an established palette, font stack, or theme (e.g., a domain-themed project, portfolio, or repo with its own design tokens).
+- **Unrelated edits:** Bug fixes, refactors, scripts, or backend tasks where visual styling is out of scope.
+- **Pure logic prototypes / quick repros:** Skip custom fonts and full theming when only testing state or behavior.
+
+**When unsure:** Follow the repo's existing style first. For a brand-new UI with no style yet where it's unclear if it's a personal project, ask briefly before applying `rei-kit`.
 
 ## Index
 
