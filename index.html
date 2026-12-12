@@ -55,30 +55,70 @@
         font-size: 0.82rem;
         color: var(--rei-muted);
       }
+      .header-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
       .segmented {
         display: inline-flex;
-        gap: 4px;
+        gap: 3px;
         padding: 4px;
         border-radius: var(--rei-radius-md);
         background: var(--rei-bg-subtle);
         border: 1px solid var(--rei-border);
       }
-      .segmented button {
+      .icon-btn {
         appearance: none;
         border: 0;
         background: transparent;
         color: var(--rei-text-secondary);
-        font: inherit;
-        font-size: 0.8rem;
-        font-weight: 500;
-        padding: 6px 12px;
+        width: 32px;
+        height: 30px;
+        padding: 0;
         border-radius: var(--rei-radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         cursor: pointer;
-        transition: background-color 120ms ease, color 120ms ease;
+        transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .segmented button.active {
+      .icon-btn svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+        transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .icon-btn:not(.active):hover {
+        background: var(--rei-selection);
+        color: var(--rei-text);
+      }
+      .icon-btn:hover svg {
+        transform: scale(1.08);
+      }
+      .icon-btn:active {
+        transform: scale(0.94);
+      }
+      .icon-btn.active {
         background: var(--rei-accent);
         color: var(--rei-accent-text);
+      }
+      .pair-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--rei-radius-md);
+        background: var(--rei-bg-subtle);
+        border: 1px solid var(--rei-border);
+      }
+      .pair-btn:not(.active):hover {
+        border-color: var(--rei-muted);
+      }
+      .pair-btn.active {
+        border-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--rei-accent);
+        outline-offset: 2px;
       }
 
       /* Theme Showcase Container (can be scoped to dark or light independently) */
@@ -146,9 +186,22 @@
         padding: 0 8px 4px;
       }
       .file-item {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        width: 100%;
+        text-align: left;
+        font-size: inherit;
         padding: 5px 8px;
         border-radius: var(--rei-radius-sm);
         color: var(--rei-text-secondary);
+        cursor: pointer;
+        transition: background-color 130ms ease, color 130ms ease, transform 130ms ease;
+      }
+      .file-item:not(.active):hover {
+        background: color-mix(in srgb, var(--rei-selection) 65%, transparent);
+        color: var(--rei-text);
+        transform: translateX(2px);
       }
       .file-item.active {
         background: var(--rei-selection);
@@ -231,28 +284,60 @@
         color: var(--rei-text);
       }
       .btn-accent {
+        appearance: none;
+        border: 0;
+        font: inherit;
         font-size: 0.76rem;
         font-weight: 600;
-        padding: 5px 10px;
+        padding: 5px 11px;
         border-radius: var(--rei-radius-sm);
         background: var(--rei-accent);
         color: var(--rei-accent-text);
+        cursor: pointer;
+        transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), filter 140ms ease, box-shadow 140ms ease;
+      }
+      .btn-accent:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+        box-shadow: 0 3px 10px color-mix(in srgb, var(--rei-accent) 28%, transparent);
+      }
+      .btn-accent:active {
+        transform: translateY(0) scale(0.96);
+        filter: brightness(0.98);
       }
       .toggle {
-        width: 36px;
-        height: 20px;
+        appearance: none;
+        border: 0;
+        width: 38px;
+        height: 22px;
         border-radius: 999px;
         background: var(--rei-accent);
-        padding: 2px;
-        display: flex;
-        justify-content: flex-end;
+        padding: 3px;
+        display: inline-flex;
         align-items: center;
+        cursor: pointer;
+        transition: background-color 180ms ease, transform 120ms ease, filter 140ms ease;
+      }
+      .toggle:hover {
+        filter: brightness(1.08);
+      }
+      .toggle:active {
+        transform: scale(0.94);
+      }
+      .toggle[aria-checked="false"] {
+        background: var(--rei-selection);
       }
       .toggle-knob {
         width: 16px;
         height: 16px;
         border-radius: 999px;
         background: var(--rei-accent-text);
+        transform: translateX(16px);
+        transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+      }
+      .toggle[aria-checked="false"] .toggle-knob {
+        transform: translateX(0);
+        background: var(--rei-text-secondary);
       }
       .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
       .status-tag {
@@ -261,6 +346,11 @@
         padding: 2px 10px;
         border-radius: var(--rei-radius-full);
         border: 1px solid currentColor;
+        transition: background-color 150ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .status-tag:hover {
+        background: color-mix(in srgb, currentColor 13%, transparent);
+        transform: translateY(-1px);
       }
       .app-navbar {
         display: grid;
@@ -273,9 +363,23 @@
         font-size: 0.78rem;
       }
       .nav-item {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        font: inherit;
         padding: 6px 8px;
         border-radius: var(--rei-radius-sm);
         color: var(--rei-muted);
+        cursor: pointer;
+        transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+      }
+      .nav-item:not(.active):hover {
+        background: color-mix(in srgb, var(--rei-selection) 65%, transparent);
+        color: var(--rei-text);
+        transform: translateY(-1px);
+      }
+      .nav-item:active {
+        transform: scale(0.97);
       }
       .nav-item.active {
         background: var(--rei-selection);
@@ -316,25 +420,77 @@
       .type-item:last-child { padding-bottom: 0; border-bottom: 0; }
       .swatch-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
         gap: 8px;
       }
       .swatch {
+        appearance: none;
+        padding: 0;
+        text-align: left;
+        font: inherit;
+        color: inherit;
         border-radius: var(--rei-radius-sm);
         border: 1px solid var(--rei-border);
         background: var(--rei-bg);
         overflow: hidden;
+        cursor: pointer;
+        position: relative;
+        transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease, box-shadow 150ms ease;
+      }
+      .swatch:hover {
+        transform: translateY(-2px);
+        border-color: var(--rei-accent);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      }
+      .swatch:active {
+        transform: translateY(0) scale(0.98);
+      }
+      .swatch.copied {
+        border-color: var(--rei-accent);
       }
       .swatch-chip {
-        height: 36px;
+        height: 38px;
         border-bottom: 1px solid var(--rei-border);
+        position: relative;
+      }
+      .swatch-copy-hint {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        font-size: 0.64rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: rgba(18, 19, 21, 0.72);
+        color: #f4ebd4;
+        opacity: 0;
+        transform: translateY(2px);
+        transition: opacity 140ms ease, transform 140ms ease;
+        pointer-events: none;
+      }
+      .swatch:hover .swatch-copy-hint,
+      .swatch:focus-visible .swatch-copy-hint,
+      .swatch.copied .swatch-copy-hint {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .swatch.copied .swatch-copy-hint {
+        background: var(--rei-accent);
+        color: var(--rei-accent-text);
       }
       .swatch-info {
-        padding: 6px 8px;
+        padding: 7px 9px;
         font-size: 0.72rem;
       }
       .swatch-name { font-weight: 600; }
-      .swatch-hex { color: var(--rei-muted); }
+      .swatch-hex {
+        color: var(--rei-muted);
+        transition: color 140ms ease;
+      }
+      .swatch.copied .swatch-hex {
+        color: var(--rei-accent);
+      }
 
       /* Pair View */
       .pair-grid {
@@ -361,12 +517,61 @@
         display: flex;
         gap: 6px;
       }
-      .accent-strip span {
-        height: 20px;
+      .accent-strip button {
+        appearance: none;
+        border: 0;
+        padding: 0;
+        height: 22px;
         flex: 1;
         border-radius: 5px;
+        cursor: pointer;
+        transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), filter 140ms ease;
+      }
+      .accent-strip button:hover {
+        transform: translateY(-2px) scaleY(1.14);
+        filter: brightness(1.08);
+      }
+      .accent-strip button:active {
+        transform: scale(0.95);
+      }
+
+      /* Copy Toast */
+      .copy-toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translate(-50%, 14px);
+        opacity: 0;
+        pointer-events: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: var(--rei-radius-full);
+        background: var(--rei-surface);
+        color: var(--rei-text);
+        border: 1px solid var(--rei-border);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+        font-size: 0.78rem;
+        font-weight: 500;
+        z-index: 50;
+        transition: opacity 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .copy-toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .copy-toast-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 999px;
+        border: 1px solid var(--rei-border);
+        flex-shrink: 0;
       }
       .hidden { display: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition-duration: 0.01ms !important; }
+      }
     </style>
   </head>
   <body>
@@ -379,10 +584,26 @@
             · Dark: <strong>Graphite</strong> · Light: <strong>Rose Paper</strong>
           </p>
         </div>
-        <div class="segmented" role="tablist" aria-label="Theme mode">
-          <button id="btn-dark" class="active" type="button">Dark</button>
-          <button id="btn-light" type="button">Light</button>
-          <button id="btn-pair" type="button">Pair</button>
+        <div class="header-actions">
+          <div class="segmented" role="group" aria-label="Theme mode">
+            <button id="btn-dark" class="icon-btn active" type="button" aria-label="Dark theme (Graphite)" title="Dark · Graphite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+            <button id="btn-light" class="icon-btn" type="button" aria-label="Light theme (Rose Paper)" title="Light · Rose Paper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </button>
+          </div>
+          <button id="btn-pair" class="icon-btn pair-btn" type="button" aria-pressed="false" aria-label="Compare dark and light side by side" title="Compare side by side">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5" />
+              <line x1="12" y1="4" x2="12" y2="20" />
+            </svg>
+          </button>
         </div>
       </header>
 
@@ -403,10 +624,10 @@
             <div class="editor-body">
               <aside class="editor-sidebar">
                 <div class="sidebar-label">rei-kit</div>
-                <div class="file-item mono active">Theme.kt</div>
-                <div class="file-item mono">TopBar.kt</div>
-                <div class="file-item mono">Settings.kt</div>
-                <div class="file-item mono">tokens.json</div>
+                <button type="button" class="file-item mono active">Theme.kt</button>
+                <button type="button" class="file-item mono">TopBar.kt</button>
+                <button type="button" class="file-item mono">Settings.kt</button>
+                <button type="button" class="file-item mono">tokens.json</button>
               </aside>
               <div class="code-canvas mono" id="code-sample"></div>
             </div>
@@ -436,14 +657,14 @@
                     <div class="setting-title">Theme Palette</div>
                     <div class="setting-desc">Graphite dark &amp; Rose Paper light</div>
                   </div>
-                  <span class="btn-accent">Active</span>
+                  <button type="button" class="btn-accent" id="btn-demo-theme">Switch</button>
                 </div>
                 <div class="setting-row">
                   <div>
                     <div class="setting-title">Shared Top Bar</div>
                     <div class="setting-desc">Consistent header across apps</div>
                   </div>
-                  <div class="toggle"><span class="toggle-knob"></span></div>
+                  <button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Toggle shared top bar"><span class="toggle-knob"></span></button>
                 </div>
               </div>
               <div class="pill-row">
@@ -454,9 +675,9 @@
               </div>
             </div>
             <nav class="app-navbar" aria-label="App navigation preview">
-              <div class="nav-item">Home</div>
-              <div class="nav-item">Library</div>
-              <div class="nav-item active">Settings</div>
+              <button type="button" class="nav-item">Home</button>
+              <button type="button" class="nav-item">Library</button>
+              <button type="button" class="nav-item active">Settings</button>
             </nav>
           </div>
         </div>
@@ -507,6 +728,11 @@
         <div class="pair-frame" data-theme="light" id="pair-light"></div>
       </section>
     </main>
+
+    <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">
+      <span class="copy-toast-dot" id="copy-toast-dot"></span>
+      <span id="copy-toast-text">Copied</span>
+    </div>
 
     <script>
       const SURFACE_TOKENS = [
@@ -566,20 +792,71 @@
         return getComputedStyle(el).getPropertyValue(name).trim();
       }
 
+      let toastTimer = null;
+      function showToast(hex, label) {
+        const toast = document.getElementById("copy-toast");
+        document.getElementById("copy-toast-dot").style.background = hex;
+        document.getElementById("copy-toast-text").innerHTML =
+          `Copied <span class="mono" style="color: var(--rei-accent)">${hex}</span>${label ? ` <span class="muted">(${label})</span>` : ""}`;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 1500);
+      }
+
+      async function copyHex(hex) {
+        try {
+          await navigator.clipboard.writeText(hex);
+          return true;
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = hex;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          return true;
+        }
+      }
+
       function renderSwatches(targetId, tokens, styleEl) {
-        const html = tokens.map(name => {
+        const container = document.getElementById(targetId);
+        container.innerHTML = tokens.map(name => {
           const val = readVar(styleEl, name);
+          const label = name.replace("--rei-", "");
           return `
-            <div class="swatch">
-              <div class="swatch-chip" style="background: var(${name})"></div>
+            <button type="button" class="swatch" data-hex="${val}" data-label="${label}" title="Click to copy ${val}">
+              <div class="swatch-chip" style="background: var(${name})">
+                <span class="swatch-copy-hint">Copy</span>
+              </div>
               <div class="swatch-info">
-                <div class="swatch-name">${name.replace("--rei-", "")}</div>
+                <div class="swatch-name">${label}</div>
                 <div class="swatch-hex mono">${val}</div>
               </div>
-            </div>
+            </button>
           `;
         }).join("");
-        document.getElementById(targetId).innerHTML = html;
+
+        container.querySelectorAll(".swatch").forEach(card => {
+          card.addEventListener("click", async () => {
+            const hex = card.dataset.hex;
+            const label = card.dataset.label;
+            await copyHex(hex);
+            const hint = card.querySelector(".swatch-copy-hint");
+            const hexEl = card.querySelector(".swatch-hex");
+            card.classList.add("copied");
+            hint.textContent = "Copied!";
+            hexEl.textContent = "Copied!";
+            showToast(hex, label);
+            clearTimeout(card._resetTimer);
+            card._resetTimer = setTimeout(() => {
+              card.classList.remove("copied");
+              hint.textContent = "Copy";
+              hexEl.textContent = hex;
+            }, 1100);
+          });
+        });
       }
 
       function renderSingle() {
@@ -593,8 +870,9 @@
         document.getElementById("code-sample").innerHTML = codeMarkup(bg, accent);
         document.getElementById("status-hex").textContent = `bg ${bg} · fg ${fg}`;
         document.getElementById("contrast-readout").textContent =
-          `Text ${contrast(fg, bg)}:1 · Accent ${contrast(accent, bg)}:1`;
-        document.getElementById("font-readout").textContent = readVar(root, "--rei-font-sans").split(",")[0];
+          `Click any card to copy · Text ${contrast(fg, bg)}:1 · Accent ${contrast(accent, bg)}:1`;
+        document.getElementById("font-readout").textContent =
+          "Instrument Sans · Fraunces · JetBrains Mono";
 
         renderSwatches("surface-swatches", SURFACE_TOKENS, root);
         renderSwatches("accent-swatches", ACCENT_TOKENS, root);
@@ -604,6 +882,7 @@
         const bg = readVar(el, "--rei-bg");
         const fg = readVar(el, "--rei-text");
         const accent = readVar(el, "--rei-accent");
+        const targetMode = el.dataset.theme;
         el.innerHTML = `
           <div class="panel-bar">
             <strong>${title}</strong>
@@ -617,40 +896,90 @@
                   <div class="setting-title">Shared Settings Card</div>
                   <div class="setting-desc">Consistent hierarchy across modes</div>
                 </div>
-                <span class="btn-accent">Action</span>
+                <button type="button" class="btn-accent" data-open-mode="${targetMode}">Inspect</button>
               </div>
             </div>
             <div class="accent-strip">
-              ${ACCENT_TOKENS.map(t => `<span title="${t}" style="background: var(${t})"></span>`).join("")}
+              ${ACCENT_TOKENS.map(t => {
+                const hex = readVar(el, t);
+                const label = t.replace("--rei-", "");
+                return `<button type="button" data-hex="${hex}" data-label="${label}" title="Copy ${label} (${hex})" style="background: var(${t})"></button>`;
+              }).join("")}
             </div>
           </div>
         `;
+        el.querySelector("[data-open-mode]").addEventListener("click", () => {
+          setTheme(targetMode);
+          setPairMode(false);
+        });
+        el.querySelectorAll(".accent-strip button").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            await copyHex(btn.dataset.hex);
+            showToast(btn.dataset.hex, btn.dataset.label);
+          });
+        });
       }
 
-      let currentView = "dark";
-      function setView(view) {
-        currentView = view;
-        ["dark", "light", "pair"].forEach(v => {
-          document.getElementById("btn-" + v).classList.toggle("active", v === view);
-        });
-        const isPair = view === "pair";
-        document.getElementById("single-view").classList.toggle("hidden", isPair);
-        document.getElementById("pair-view").classList.toggle("hidden", !isPair);
+      let currentTheme = "dark";
+      let pairMode = false;
 
-        if (!isPair) {
-          document.documentElement.dataset.theme = view;
+      function setTheme(theme) {
+        currentTheme = theme;
+        document.documentElement.dataset.theme = theme;
+        document.getElementById("btn-dark").classList.toggle("active", theme === "dark");
+        document.getElementById("btn-light").classList.toggle("active", theme === "light");
+        if (!pairMode) {
           renderSingle();
-        } else {
-          renderPairCard(document.getElementById("pair-dark"), "Dark · Graphite");
-          renderPairCard(document.getElementById("pair-light"), "Light · Rose Paper");
         }
       }
 
-      document.getElementById("btn-dark").addEventListener("click", () => setView("dark"));
-      document.getElementById("btn-light").addEventListener("click", () => setView("light"));
-      document.getElementById("btn-pair").addEventListener("click", () => setView("pair"));
+      function setPairMode(enabled) {
+        pairMode = enabled;
+        const pairBtn = document.getElementById("btn-pair");
+        pairBtn.classList.toggle("active", pairMode);
+        pairBtn.setAttribute("aria-pressed", String(pairMode));
+        document.getElementById("single-view").classList.toggle("hidden", pairMode);
+        document.getElementById("pair-view").classList.toggle("hidden", !pairMode);
 
-      setView("dark");
+        if (pairMode) {
+          renderPairCard(document.getElementById("pair-dark"), "Dark · Graphite");
+          renderPairCard(document.getElementById("pair-light"), "Light · Rose Paper");
+        } else {
+          renderSingle();
+        }
+      }
+
+      document.getElementById("btn-dark").addEventListener("click", () => setTheme("dark"));
+      document.getElementById("btn-light").addEventListener("click", () => setTheme("light"));
+      document.getElementById("btn-pair").addEventListener("click", () => setPairMode(!pairMode));
+
+      document.getElementById("btn-demo-theme").addEventListener("click", () => {
+        setTheme(currentTheme === "dark" ? "light" : "dark");
+      });
+
+      document.querySelectorAll(".toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const next = btn.getAttribute("aria-checked") !== "true";
+          btn.setAttribute("aria-checked", String(next));
+        });
+      });
+
+      document.querySelectorAll(".file-item").forEach(item => {
+        item.addEventListener("click", () => {
+          document.querySelectorAll(".file-item").forEach(el => el.classList.remove("active"));
+          item.classList.add("active");
+        });
+      });
+
+      document.querySelectorAll(".nav-item").forEach(item => {
+        item.addEventListener("click", () => {
+          document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+          item.classList.add("active");
+        });
+      });
+
+      setTheme("dark");
+      setPairMode(false);
     </script>
   </body>
 </html>
