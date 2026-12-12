@@ -1,0 +1,70 @@
+/* rei-kit tokens — Dark: Graphite · Light: Rose Paper */
+
+:root {
+  /* Typography */
+  --rei-font-sans: "Instrument Sans", "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif;
+  --rei-font-display: "Fraunces", "Zen Old Mincho", Georgia, serif;
+  --rei-font-mono: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --rei-font-jp-sans: "Zen Kaku Gothic New", "Noto Sans CJK JP", sans-serif;
+  --rei-font-jp-serif: "Zen Old Mincho", "Noto Serif CJK JP", serif;
+
+  /* Radii */
+  --rei-radius-sm: 6px;
+  --rei-radius-md: 10px;
+  --rei-radius-lg: 14px;
+  --rei-radius-full: 9999px;
+
+  /* Spacing unit */
+  --rei-space: 4px;
+}
+
+/* Dark theme — Graphite (default) */
+:root,
+[data-theme="dark"] {
+  --rei-bg-deep: #121315;
+  --rei-bg-subtle: #16171a;
+  --rei-bg: #1b1c1f;
+  --rei-surface: #24262b;
+  --rei-selection: #32353d;
+  --rei-border: #2c2f36;
+
+  --rei-text: #f0e4c8;
+  --rei-text-secondary: #b8ae97;
+  --rei-muted: #8a857e;
+
+  --rei-accent: #68a8a3;
+  --rei-accent-text: #121417;
+
+  --rei-red: #f0544c;
+  --rei-orange: #f68736;
+  --rei-yellow: #fabd2f;
+  --rei-green: #b8bb26;
+  --rei-cyan: #8ec07c;
+  --rei-blue: #7cb0ab;
+  --rei-magenta: #d3869b;
+}
+
+/* Light theme — Rose Paper */
+[data-theme="light"] {
+  --rei-bg-deep: #e8e0d8;
+  --rei-bg-subtle: #f3ece5;
+  --rei-bg: #faf4ed;
+  --rei-surface: #fffcf8;
+  --rei-selection: #e6deda;
+  --rei-border: #e5dcd4;
+
+  --rei-text: #433e59;
+  --rei-text-secondary: #6e6885;
+  --rei-muted: #8f89a3;
+
+  --rei-accent: #51939e;
+  --rei-accent-text: #fffcf8;
+
+  --rei-red: #c95462;
+  --rei-orange: #d1713b;
+  --rei-yellow: #be7e14;
+  --rei-green: #6d8f3b;
+  --rei-cyan: #4c967f;
+  --rei-blue: #51939e;
+  --rei-magenta: #9d6ea2;
+}

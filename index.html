@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>rei-kit — Theme &amp; Style Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="./tokens/tokens.css" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--rei-bg);
+        color: var(--rei-text);
+        font-family: var(--rei-font-sans);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 140ms ease, color 140ms ease;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+        display: grid;
+        gap: 24px;
+      }
+      .mono { font-family: var(--rei-font-mono); }
+      .muted { color: var(--rei-muted); }
+      .secondary { color: var(--rei-text-secondary); }
+
+      /* Header */
+      .page-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--rei-border);
+      }
+      .page-title {
+        margin: 0;
+        font-family: var(--rei-font-display);
+        font-size: 1.35rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      .page-sub {
+        margin: 2px 0 0;
+        font-size: 0.82rem;
+        color: var(--rei-muted);
+      }
+      .segmented {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: var(--rei-radius-md);
+        background: var(--rei-bg-subtle);
+        border: 1px solid var(--rei-border);
+      }
+      .segmented button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--rei-text-secondary);
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 500;
+        padding: 6px 12px;
+        border-radius: var(--rei-radius-sm);
+        cursor: pointer;
+        transition: background-color 120ms ease, color 120ms ease;
+      }
+      .segmented button.active {
+        background: var(--rei-accent);
+        color: var(--rei-accent-text);
+      }
+
+      /* Theme Showcase Container (can be scoped to dark or light independently) */
+      .theme-showcase {
+        background: var(--rei-bg);
+        color: var(--rei-text);
+        display: grid;
+        gap: 20px;
+      }
+      .showcase-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 16px;
+      }
+      @media (max-width: 820px) {
+        .showcase-grid { grid-template-columns: 1fr; }
+      }
+
+      /* Panel Shell */
+      .panel {
+        border-radius: var(--rei-radius-lg);
+        border: 1px solid var(--rei-border);
+        background: var(--rei-bg);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .panel-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        background: var(--rei-bg-subtle);
+        border-bottom: 1px solid var(--rei-border);
+        font-size: 0.78rem;
+      }
+      .dots { display: flex; gap: 6px; align-items: center; }
+      .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+
+      /* Editor Preview */
+      .editor-body {
+        display: grid;
+        grid-template-columns: 145px minmax(0, 1fr);
+        flex: 1;
+      }
+      @media (max-width: 520px) {
+        .editor-body { grid-template-columns: 1fr; }
+        .editor-sidebar { display: none; }
+      }
+      .editor-sidebar {
+        background: var(--rei-bg-subtle);
+        border-right: 1px solid var(--rei-border);
+        padding: 12px 10px;
+        font-size: 0.76rem;
+        display: grid;
+        align-content: start;
+        gap: 4px;
+      }
+      .sidebar-label {
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--rei-muted);
+        padding: 0 8px 4px;
+      }
+      .file-item {
+        padding: 5px 8px;
+        border-radius: var(--rei-radius-sm);
+        color: var(--rei-text-secondary);
+      }
+      .file-item.active {
+        background: var(--rei-selection);
+        color: var(--rei-text);
+      }
+      .code-canvas {
+        padding: 16px;
+        font-size: 0.8rem;
+        line-height: 1.65;
+        overflow-x: auto;
+        white-space: pre;
+      }
+      .code-selected {
+        background: var(--rei-selection);
+        display: block;
+        margin: 0 -6px;
+        padding: 0 6px;
+        border-radius: 4px;
+      }
+      .status-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 7px 14px;
+        background: var(--rei-bg-deep);
+        border-top: 1px solid var(--rei-border);
+        color: var(--rei-text-secondary);
+        font-size: 0.74rem;
+      }
+      .status-pill {
+        background: var(--rei-accent);
+        color: var(--rei-accent-text);
+        font-weight: 650;
+        padding: 2px 7px;
+        border-radius: 4px;
+      }
+
+      /* App / Android Preview */
+      .app-content {
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+        flex: 1;
+        align-content: start;
+      }
+      .sec-label {
+        font-size: 0.72rem;
+        font-weight: 650;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--rei-accent);
+      }
+      .settings-card {
+        background: var(--rei-surface);
+        border: 1px solid var(--rei-border);
+        border-radius: var(--rei-radius-md);
+        padding: 14px;
+        display: grid;
+        gap: 12px;
+      }
+      .setting-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .setting-row + .setting-row {
+        padding-top: 12px;
+        border-top: 1px solid var(--rei-border);
+      }
+      .setting-title { font-size: 0.84rem; font-weight: 600; }
+      .setting-desc { font-size: 0.76rem; color: var(--rei-muted); }
+      .chip {
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: var(--rei-radius-full);
+        background: var(--rei-selection);
+        color: var(--rei-text);
+      }
+      .btn-accent {
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: var(--rei-radius-sm);
+        background: var(--rei-accent);
+        color: var(--rei-accent-text);
+      }
+      .toggle {
+        width: 36px;
+        height: 20px;
+        border-radius: 999px;
+        background: var(--rei-accent);
+        padding: 2px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .toggle-knob {
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        background: var(--rei-accent-text);
+      }
+      .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+      .status-tag {
+        font-size: 0.74rem;
+        font-weight: 500;
+        padding: 2px 10px;
+        border-radius: var(--rei-radius-full);
+        border: 1px solid currentColor;
+      }
+      .app-navbar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        padding: 8px 12px;
+        background: var(--rei-bg-subtle);
+        border-top: 1px solid var(--rei-border);
+        text-align: center;
+        font-size: 0.78rem;
+      }
+      .nav-item {
+        padding: 6px 8px;
+        border-radius: var(--rei-radius-sm);
+        color: var(--rei-muted);
+      }
+      .nav-item.active {
+        background: var(--rei-selection);
+        color: var(--rei-accent);
+        font-weight: 600;
+      }
+
+      /* Typography + Swatches */
+      .section-card {
+        background: var(--rei-bg-subtle);
+        border: 1px solid var(--rei-border);
+        border-radius: var(--rei-radius-lg);
+        padding: 16px;
+        display: grid;
+        gap: 14px;
+      }
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .section-title {
+        font-size: 0.78rem;
+        font-weight: 650;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--rei-text-secondary);
+      }
+      .type-list { display: grid; gap: 12px; }
+      .type-item {
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--rei-border);
+        display: grid;
+        gap: 3px;
+      }
+      .type-item:last-child { padding-bottom: 0; border-bottom: 0; }
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+        gap: 8px;
+      }
+      .swatch {
+        border-radius: var(--rei-radius-sm);
+        border: 1px solid var(--rei-border);
+        background: var(--rei-bg);
+        overflow: hidden;
+      }
+      .swatch-chip {
+        height: 36px;
+        border-bottom: 1px solid var(--rei-border);
+      }
+      .swatch-info {
+        padding: 6px 8px;
+        font-size: 0.72rem;
+      }
+      .swatch-name { font-weight: 600; }
+      .swatch-hex { color: var(--rei-muted); }
+
+      /* Pair View */
+      .pair-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      @media (max-width: 860px) {
+        .pair-grid { grid-template-columns: 1fr; }
+      }
+      .pair-frame {
+        border-radius: var(--rei-radius-lg);
+        border: 1px solid var(--rei-border);
+        background: var(--rei-bg);
+        color: var(--rei-text);
+        overflow: hidden;
+      }
+      .pair-inner {
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+      }
+      .accent-strip {
+        display: flex;
+        gap: 6px;
+      }
+      .accent-strip span {
+        height: 20px;
+        flex: 1;
+        border-radius: 5px;
+      }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">rei-kit</h1>
+          <p class="page-sub">
+            Live theme &amp; style specimen powered by <span class="mono">tokens/tokens.css</span>
+            · Dark: <strong>Graphite</strong> · Light: <strong>Rose Paper</strong>
+          </p>
+        </div>
+        <div class="segmented" role="tablist" aria-label="Theme mode">
+          <button id="btn-dark" class="active" type="button">Dark</button>
+          <button id="btn-light" type="button">Light</button>
+          <button id="btn-pair" type="button">Pair</button>
+        </div>
+      </header>
+
+      <!-- Single Mode Showcase -->
+      <section id="single-view" class="theme-showcase">
+        <div class="showcase-grid">
+          <!-- Editor / Terminal -->
+          <div class="panel">
+            <div class="panel-bar">
+              <div class="dots">
+                <span class="dot" style="background: var(--rei-red)"></span>
+                <span class="dot" style="background: var(--rei-yellow)"></span>
+                <span class="dot" style="background: var(--rei-green)"></span>
+                <span class="mono" style="margin-left: 6px; font-weight: 600;">ThemeEngine.kt</span>
+              </div>
+              <span class="mono muted" id="editor-theme-label">Graphite</span>
+            </div>
+            <div class="editor-body">
+              <aside class="editor-sidebar">
+                <div class="sidebar-label">rei-kit</div>
+                <div class="file-item mono active">Theme.kt</div>
+                <div class="file-item mono">TopBar.kt</div>
+                <div class="file-item mono">Settings.kt</div>
+                <div class="file-item mono">tokens.json</div>
+              </aside>
+              <div class="code-canvas mono" id="code-sample"></div>
+            </div>
+            <div class="status-bar mono">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="status-pill">NORMAL</span>
+                <span>main</span>
+              </div>
+              <span id="status-hex"></span>
+            </div>
+          </div>
+
+          <!-- App / Android UI -->
+          <div class="panel">
+            <div class="panel-bar">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="dot" style="background: var(--rei-accent)"></span>
+                <strong style="font-size: 0.9rem;">Settings</strong>
+              </div>
+              <span class="chip">v1.0</span>
+            </div>
+            <div class="app-content">
+              <div class="sec-label">Appearance</div>
+              <div class="settings-card">
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-title">Theme Palette</div>
+                    <div class="setting-desc">Graphite dark &amp; Rose Paper light</div>
+                  </div>
+                  <span class="btn-accent">Active</span>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-title">Shared Top Bar</div>
+                    <div class="setting-desc">Consistent header across apps</div>
+                  </div>
+                  <div class="toggle"><span class="toggle-knob"></span></div>
+                </div>
+              </div>
+              <div class="pill-row">
+                <span class="status-tag" style="color: var(--rei-green)">Sync OK</span>
+                <span class="status-tag" style="color: var(--rei-yellow)">Pending</span>
+                <span class="status-tag" style="color: var(--rei-red)">Alert</span>
+                <span class="status-tag" style="color: var(--rei-magenta)">Note</span>
+              </div>
+            </div>
+            <nav class="app-navbar" aria-label="App navigation preview">
+              <div class="nav-item">Home</div>
+              <div class="nav-item">Library</div>
+              <div class="nav-item active">Settings</div>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="section-card">
+          <div class="section-head">
+            <span class="section-title">Typography</span>
+            <span class="mono muted" style="font-size: 0.76rem;" id="font-readout"></span>
+          </div>
+          <div class="type-list">
+            <div class="type-item">
+              <span class="mono muted" style="font-size: 0.72rem;">Display · Fraunces + Zen Old Mincho (--rei-font-display)</span>
+              <div style="font-family: var(--rei-font-display); font-size: 1.65rem; font-weight: 600; letter-spacing: -0.02em;">
+                Quiet tools, built to last. — 静かな道具、長く使えるデザイン。
+              </div>
+              <div style="font-family: var(--rei-font-display); font-style: italic; font-size: 1.05rem; color: var(--rei-accent);">
+                Warm editorial emphasis, titles, and reading views — 0123456789
+              </div>
+            </div>
+            <div class="type-item">
+              <span class="mono muted" style="font-size: 0.72rem;">UI Sans · Instrument Sans + Zen Kaku Gothic New (--rei-font-sans)</span>
+              <div style="font-size: 0.96rem;">
+                Clean, legible interface copy for personal apps, tools, and settings screens. — 設定・外観・検索 0123456789
+              </div>
+            </div>
+            <div class="type-item">
+              <span class="mono muted" style="font-size: 0.72rem;">Monospace · JetBrains Mono (--rei-font-mono)</span>
+              <div class="mono" style="font-size: 0.86rem;">const kit = "rei-kit"; // 0O 1lI -&gt; != ===</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Swatches -->
+        <div class="section-card">
+          <div class="section-head">
+            <span class="section-title">Palette Tokens</span>
+            <span class="mono muted" style="font-size: 0.76rem;" id="contrast-readout"></span>
+          </div>
+          <div class="swatch-grid" id="surface-swatches"></div>
+          <div class="swatch-grid" id="accent-swatches"></div>
+        </div>
+      </section>
+
+      <!-- Side-by-Side Pair View -->
+      <section id="pair-view" class="pair-grid hidden">
+        <div class="pair-frame" data-theme="dark" id="pair-dark"></div>
+        <div class="pair-frame" data-theme="light" id="pair-light"></div>
+      </section>
+    </main>
+
+    <script>
+      const SURFACE_TOKENS = [
+        "--rei-bg-deep",
+        "--rei-bg-subtle",
+        "--rei-bg",
+        "--rei-surface",
+        "--rei-selection",
+        "--rei-border",
+        "--rei-muted",
+        "--rei-text-secondary",
+        "--rei-text"
+      ];
+      const ACCENT_TOKENS = [
+        "--rei-accent",
+        "--rei-red",
+        "--rei-orange",
+        "--rei-yellow",
+        "--rei-green",
+        "--rei-cyan",
+        "--rei-blue",
+        "--rei-magenta"
+      ];
+
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "").trim();
+        if (clean.length !== 6) return [0, 0, 0];
+        const n = parseInt(clean, 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+      function luminance(hex) {
+        const [r, g, b] = hexToRgb(hex).map(v => {
+          v /= 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
+      function contrast(a, b) {
+        const l1 = luminance(a), l2 = luminance(b);
+        return ((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(1);
+      }
+
+      function codeMarkup(bgVal, accentVal) {
+        return `<span style="color:var(--rei-muted)">// rei-kit shared theme tokens</span>
+<span style="color:var(--rei-red)">data class</span> <span style="color:var(--rei-yellow)">ReiPalette</span>(
+    <span style="color:var(--rei-blue)">val</span> surface: <span style="color:var(--rei-yellow)">Color</span> = <span style="color:var(--rei-green)">"${bgVal}"</span>,
+    <span style="color:var(--rei-blue)">val</span> accent: <span style="color:var(--rei-yellow)">Color</span> = <span style="color:var(--rei-green)">"${accentVal}"</span>,
+    <span style="color:var(--rei-blue)">val</span> highContrast: <span style="color:var(--rei-yellow)">Boolean</span> = <span style="color:var(--rei-magenta)">true</span>
+)
+
+<span style="color:var(--rei-red)">fun</span> <span style="color:var(--rei-cyan)">applyReiTopBar</span>(title: <span style="color:var(--rei-yellow)">String</span>) {
+<span class="code-selected">    <span style="color:var(--rei-blue)">val</span> tint = palette.<span style="color:var(--rei-orange)">accent</span> <span style="color:var(--rei-muted)">// selected line</span></span>    <span style="color:var(--rei-cyan)">renderChrome</span>(title, elevation = <span style="color:var(--rei-magenta)">0.dp</span>)
+}`;
+      }
+
+      function readVar(el, name) {
+        return getComputedStyle(el).getPropertyValue(name).trim();
+      }
+
+      function renderSwatches(targetId, tokens, styleEl) {
+        const html = tokens.map(name => {
+          const val = readVar(styleEl, name);
+          return `
+            <div class="swatch">
+              <div class="swatch-chip" style="background: var(${name})"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">${name.replace("--rei-", "")}</div>
+                <div class="swatch-hex mono">${val}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        document.getElementById(targetId).innerHTML = html;
+      }
+
+      function renderSingle() {
+        const root = document.documentElement;
+        const mode = root.dataset.theme;
+        const bg = readVar(root, "--rei-bg");
+        const fg = readVar(root, "--rei-text");
+        const accent = readVar(root, "--rei-accent");
+
+        document.getElementById("editor-theme-label").textContent = mode === "dark" ? "Graphite" : "Rose Paper";
+        document.getElementById("code-sample").innerHTML = codeMarkup(bg, accent);
+        document.getElementById("status-hex").textContent = `bg ${bg} · fg ${fg}`;
+        document.getElementById("contrast-readout").textContent =
+          `Text ${contrast(fg, bg)}:1 · Accent ${contrast(accent, bg)}:1`;
+        document.getElementById("font-readout").textContent = readVar(root, "--rei-font-sans").split(",")[0];
+
+        renderSwatches("surface-swatches", SURFACE_TOKENS, root);
+        renderSwatches("accent-swatches", ACCENT_TOKENS, root);
+      }
+
+      function renderPairCard(el, title) {
+        const bg = readVar(el, "--rei-bg");
+        const fg = readVar(el, "--rei-text");
+        const accent = readVar(el, "--rei-accent");
+        el.innerHTML = `
+          <div class="panel-bar">
+            <strong>${title}</strong>
+            <span class="mono muted">${bg} · ${contrast(fg, bg)}:1</span>
+          </div>
+          <div class="pair-inner">
+            <div class="code-canvas mono" style="background: var(--rei-bg-deep); border: 1px solid var(--rei-border); border-radius: var(--rei-radius-md); padding: 12px;">${codeMarkup(bg, accent)}</div>
+            <div class="settings-card">
+              <div class="setting-row">
+                <div>
+                  <div class="setting-title">Shared Settings Card</div>
+                  <div class="setting-desc">Consistent hierarchy across modes</div>
+                </div>
+                <span class="btn-accent">Action</span>
+              </div>
+            </div>
+            <div class="accent-strip">
+              ${ACCENT_TOKENS.map(t => `<span title="${t}" style="background: var(${t})"></span>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      let currentView = "dark";
+      function setView(view) {
+        currentView = view;
+        ["dark", "light", "pair"].forEach(v => {
+          document.getElementById("btn-" + v).classList.toggle("active", v === view);
+        });
+        const isPair = view === "pair";
+        document.getElementById("single-view").classList.toggle("hidden", isPair);
+        document.getElementById("pair-view").classList.toggle("hidden", !isPair);
+
+        if (!isPair) {
+          document.documentElement.dataset.theme = view;
+          renderSingle();
+        } else {
+          renderPairCard(document.getElementById("pair-dark"), "Dark · Graphite");
+          renderPairCard(document.getElementById("pair-light"), "Light · Rose Paper");
+        }
+      }
+
+      document.getElementById("btn-dark").addEventListener("click", () => setView("dark"));
+      document.getElementById("btn-light").addEventListener("click", () => setView("light"));
+      document.getElementById("btn-pair").addEventListener("click", () => setView("pair"));
+
+      setView("dark");
+    </script>
+  </body>
+</html>
