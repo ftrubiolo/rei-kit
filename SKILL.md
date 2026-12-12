@@ -42,7 +42,9 @@ Personal design language, favorite fonts, tokens, and shared app patterns for `r
 - **Overall feel:** High-contrast Gruvbox character without muddy brown dark surfaces or heavy yellow light parchment; quiet, crafted personal tools.
 - **Default theme:** Follow system dark/light mode using **Graphite** (dark) and **Rose Paper** (light). In multi-theme apps, list it first as `{AppName}` (never `"Rei"`).
 - **Density & spacing:** Clean, comfortable density on a `4px`/`4dp` grid (`14–16dp` outer margins, `12–14dp` section gaps).
-- **Corners & elevation:** Flat `0dp` elevation with crisp `1dp`/`1px` hairline borders; soft rounded corners (`6 / 10 / 12–14 / 16` + `999` pills).
+- **Corners & elevation:** Flat `0dp` elevation with crisp `1dp`/`1px` hairline borders.
+  - **Soft (default):** Soft rounded corners (`6 / 10 / 12–14 / 16` + `999` pills) for apps and everyday tools.
+  - **Sharp option (`[data-corners="sharp"]`):** Crisp editorial/technical corners (`1px` micro tracks/indicators, `2px` buttons/badges/inputs, `3px` cards/frames) for portfolios, editorial sites, and instrument-style interfaces.
 - **Motion:** Fast, unobtrusive micro-transitions (`90–180ms` color fades, crossfades, subtle hover lifts); no sluggish bounces or heavy ripples.
 - **Icons:** Rounded icon sets (`Icons.Rounded.*` / clean rounded-cap strokes).
 - **Avoid:** Muddy brown dark surfaces, heavy yellow parchment lights, drop-shadow soup, bare full-screen loading spinners when a skeleton works.

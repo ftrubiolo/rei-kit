@@ -8,7 +8,7 @@
   --rei-font-jp-sans: "Zen Kaku Gothic New", "Noto Sans CJK JP", sans-serif;
   --rei-font-jp-serif: "Zen Old Mincho", "Noto Serif CJK JP", serif;
 
-  /* Radii */
+  /* Radii — default (soft) */
   --rei-radius-sm: 6px;
   --rei-radius-md: 10px;
   --rei-radius-lg: 14px;
@@ -16,6 +16,14 @@
 
   /* Spacing unit */
   --rei-space: 4px;
+}
+
+/* Sharp corners option — opt in via [data-corners="sharp"] */
+[data-corners="sharp"] {
+  --rei-radius-xs: 1px;
+  --rei-radius-sm: 2px;
+  --rei-radius-md: 3px;
+  --rei-radius-lg: 3px;
 }
 
 /* Dark theme — Graphite (default) */
