@@ -7,8 +7,6 @@ description: Personal style guide, favorite fonts, design tokens, and shared UI 
 
 Personal design language, favorite fonts, tokens, and shared app patterns for `rei`'s projects.
 
-> **Note for agents:** Sections marked `TBD` have not been defined yet. When a relevant rule or token is still `TBD`, do not silently invent a permanent convention—either ask the user or keep it neutral and call it out.
-
 ## Index
 
 - **Tokens:** [tokens/tokens.json](tokens/tokens.json) (source of truth) · [tokens/tokens.css](tokens/tokens.css) (CSS variables)
@@ -25,13 +23,13 @@ Personal design language, favorite fonts, tokens, and shared app patterns for `r
 
 ## Taste & Principles
 
-- **Overall feel:** High-contrast Gruvbox character without muddy brown dark surfaces or heavy yellow light parchment.
-- **Default theme:** `TBD` (dark / light / follow system)
-- **Density & spacing:** `TBD`
-- **Corners & elevation:** `TBD`
-- **Motion:** `TBD`
-- **Do:** `TBD`
-- **Avoid:** `TBD`
+- **Overall feel:** High-contrast Gruvbox character without muddy brown dark surfaces or heavy yellow light parchment; quiet, crafted personal tools.
+- **Default theme:** Follow system dark/light mode using **Graphite** (dark) and **Rose Paper** (light). In multi-theme apps, list it first as `{AppName}` (never `"Rei"`).
+- **Density & spacing:** Clean, comfortable density on a `4px`/`4dp` grid (`14–16dp` outer margins, `12–14dp` section gaps).
+- **Corners & elevation:** Flat `0dp` elevation with crisp `1dp`/`1px` hairline borders; soft rounded corners (`6 / 10 / 12–14 / 16` + `999` pills).
+- **Motion:** Fast, unobtrusive micro-transitions (`90–180ms` color fades, crossfades, subtle hover lifts); no sluggish bounces or heavy ripples.
+- **Icons:** Rounded icon sets (`Icons.Rounded.*` / clean rounded-cap strokes).
+- **Avoid:** Muddy brown dark surfaces, heavy yellow parchment lights, drop-shadow soup, bare full-screen loading spinners when a skeleton works.
 
 ## Favorite Fonts
 
