@@ -22,8 +22,8 @@ Shared UI architecture, dimensions, chrome, and conventions for personal Android
   - Hairline dividers: `1.dp` `HorizontalDivider` in subtle border (`border` at ~35% alpha or `borderSubtle`)
 - **Semantic Soft Tints:** Derive soft fill (`alpha = 0.14f–0.18f`) and border (`alpha = 0.45f`) tints from `accent`, `green`, `yellow`, and `red` for status pills, active nav pills, banners, and danger buttons.
 - **Typography:**
-  - UI & controls: `Instrument Sans` (with `Zen Kaku Gothic New` for Japanese)
-  - Editorial / reading headings (optional): `Fraunces` (with `Zen Old Mincho` for Japanese)
+  - UI & headings: `Instrument Sans` (with `Zen Kaku Gothic New` for Japanese)
+  - Japanese editorial accent (optional): `Zen Old Mincho`
   - Timers, counters, stats, code: `JetBrains Mono` (`FontFamily.Monospace`)
 - **Radius Scale:**
   - `6.dp` — badges, small chips
@@ -33,14 +33,9 @@ Shared UI architecture, dimensions, chrome, and conventions for personal Android
   - `16.dp` — grouped cards, empty state cards, FAB, bottom sheets
   - `999.dp` — option pills, segmented pill tabs, status tags
 
-## 3. Brand Mark Signature (Optional)
+## 3. Brand Mark & Launcher Icon
 
-Both **Koma** (`コマ`) and **Kiro** (`キロ`) share a geometric two-panel `Canvas` mark (`64×64` coordinate space) drawn in live theme colors:
-
-- **Top-left panel:** stroked rounded square (`foreground` 88% stroke + 12% fill) containing the first katakana glyph.
-- **Bottom-right panel:** filled rounded square with diagonal gradient (`cyan → accent`) containing the second katakana glyph in `bgDeep`/`bg`.
-- **Corner crop marks:** top-right (`accent`) and bottom-left (`cyan`) rounded L-brackets.
-- **Standard sizes:** `28.dp` in the root Top Bar, `20.dp` in the Settings quiet footer.
+Follow [patterns/IDENTITY.md](IDENTITY.md) for the 2-katakana naming rule, exact `64×64` two-panel `Canvas` geometry, and the 3-layer `108dp` Android Adaptive Icon (`ic_launcher_background`, `ic_launcher_foreground`, and `evenOdd`-punched `ic_launcher_monochrome`). Use `28.dp` in the root Top Bar and `20.dp` in the Settings quiet footer.
 
 ## 4. Top Bar
 

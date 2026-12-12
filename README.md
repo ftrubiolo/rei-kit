@@ -12,6 +12,7 @@ rei-kit/
 │   ├── tokens.json     # Stack-agnostic design tokens
 │   └── tokens.css      # CSS custom properties (also powers index.html)
 ├── patterns/
+│   ├── IDENTITY.md     # 2-katakana naming convention & two-panel icon spec
 │   └── ANDROID.md      # Shared Android UI patterns (top bar, navbar, settings, …)
 ├── index.html          # Zero-dependency visual specimen (served via GitHub Pages)
 └── inbox.md            # Scratchpad for ideas, fonts, and references to promote later

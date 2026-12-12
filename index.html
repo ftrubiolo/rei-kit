@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@400;700&display=swap"
     />
     <link rel="stylesheet" href="./tokens/tokens.css" />
     <style>
@@ -46,9 +46,10 @@
       .page-title {
         margin: 0;
         font-family: var(--rei-font-display);
-        font-size: 1.35rem;
+        font-size: 1.4rem;
         font-weight: 650;
-        letter-spacing: -0.02em;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
       }
       .page-sub {
         margin: 2px 0 0;
@@ -690,18 +691,21 @@
           </div>
           <div class="type-list">
             <div class="type-item">
-              <span class="mono muted" style="font-size: 0.72rem;">Display · Fraunces + Zen Old Mincho (--rei-font-display)</span>
-              <div style="font-family: var(--rei-font-display); font-size: 1.65rem; font-weight: 600; letter-spacing: -0.02em;">
+              <span class="mono muted" style="font-size: 0.72rem;">Display · Instrument Sans + Zen Kaku Gothic New (--rei-font-display)</span>
+              <div style="font-family: var(--rei-font-display); font-size: 1.65rem; font-weight: 650; line-height: 1.25; letter-spacing: -0.025em;">
                 Quiet tools, built to last. — 静かな道具、長く使えるデザイン。
-              </div>
-              <div style="font-family: var(--rei-font-display); font-style: italic; font-size: 1.05rem; color: var(--rei-accent);">
-                Warm editorial emphasis, titles, and reading views — 0123456789
               </div>
             </div>
             <div class="type-item">
               <span class="mono muted" style="font-size: 0.72rem;">UI Sans · Instrument Sans + Zen Kaku Gothic New (--rei-font-sans)</span>
               <div style="font-size: 0.96rem;">
                 Clean, legible interface copy for personal apps, tools, and settings screens. — 設定・外観・検索 0123456789
+              </div>
+            </div>
+            <div class="type-item">
+              <span class="mono muted" style="font-size: 0.72rem;">Japanese Alt (Editorial) · Zen Old Mincho (--rei-font-jp-serif)</span>
+              <div style="font-family: var(--rei-font-jp-serif); font-size: 1.12rem; line-height: 1.5; color: var(--rei-text-secondary);">
+                静かな余白と読みやすさ — 明朝体の日本語アクセント
               </div>
             </div>
             <div class="type-item">
@@ -872,7 +876,7 @@
         document.getElementById("contrast-readout").textContent =
           `Click any card to copy · Text ${contrast(fg, bg)}:1 · Accent ${contrast(accent, bg)}:1`;
         document.getElementById("font-readout").textContent =
-          "Instrument Sans · Fraunces · JetBrains Mono";
+          "Instrument Sans · JetBrains Mono · Zen Kaku Gothic New";
 
         renderSwatches("surface-swatches", SURFACE_TOKENS, root);
         renderSwatches("accent-swatches", ACCENT_TOKENS, root);

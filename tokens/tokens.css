@@ -3,7 +3,7 @@
 :root {
   /* Typography */
   --rei-font-sans: "Instrument Sans", "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif;
-  --rei-font-display: "Fraunces", "Zen Old Mincho", Georgia, serif;
+  --rei-font-display: "Instrument Sans", "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif;
   --rei-font-mono: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --rei-font-jp-sans: "Zen Kaku Gothic New", "Noto Sans CJK JP", sans-serif;
   --rei-font-jp-serif: "Zen Old Mincho", "Noto Serif CJK JP", serif;

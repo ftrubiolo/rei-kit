@@ -27,7 +27,8 @@ Personal design language, favorite fonts, tokens, and shared app patterns for `r
 
 - **Tokens:** [tokens/tokens.json](tokens/tokens.json) (source of truth) · [tokens/tokens.css](tokens/tokens.css) (CSS variables)
 - **Visual Specimen:** [index.html](index.html) (open in a browser or via GitHub Pages to inspect colors, fonts, and basic controls)
-- **Platform Patterns:**
+- **Platform & Identity Patterns:**
+  - [patterns/IDENTITY.md](patterns/IDENTITY.md) — 2-katakana app naming convention and geometric two-panel icon spec (following Koma & Kiro)
   - [patterns/ANDROID.md](patterns/ANDROID.md) — shared Android UI elements (top bar, navbar, settings view, conventions)
 - **Scratchpad:** [inbox.md](inbox.md) — uncurated fonts, palettes, and ideas not yet promoted into the kit
 
@@ -51,14 +52,13 @@ Personal design language, favorite fonts, tokens, and shared app patterns for `r
 
 ## Favorite Fonts
 
-- **UI / Sans:** `Instrument Sans` — default for body copy, controls, and app UI (`system-ui, -apple-system, sans-serif` fallback).
-- **Display / Editorial:** `Fraunces` — warm soft-serif voice for hero titles, editorial headings, and reading views (keep UI chrome in `Instrument Sans`).
+- **UI & Display (Sans):** `Instrument Sans` — single-family sans for both headings (`600–700`, tight tracking `-0.02em` to `-0.025em`) and body/UI copy (`system-ui, -apple-system, sans-serif` fallback).
 - **Monospace:** `JetBrains Mono` (`JetBrainsMono Nerd Font` on Linux/Omarchy) — code, terminals, badges, and tabular numbers.
-- **Japanese (Primary / UI):** `Zen Kaku Gothic New` — pairs directly after `Instrument Sans` in UI font stacks.
-- **Japanese (Alternative / Editorial):** `Zen Old Mincho` — pairs with `Fraunces` for literary, reading, or display Japanese text.
+- **Japanese (Primary / UI):** `Zen Kaku Gothic New` — pairs directly after `Instrument Sans` in UI and display font stacks.
+- **Japanese (Alternative / Editorial):** `Zen Old Mincho` — optional literary/editorial Japanese accent for reading views or stylized headings.
 
 ## How to Use
 
 1. Read this file and [tokens/tokens.json](tokens/tokens.json) for baseline colors, typography, spacing, and radii.
-2. Check the matching platform guide in `patterns/` (for example, [patterns/ANDROID.md](patterns/ANDROID.md)) before building shared screens or chrome.
+2. Check the matching guide in `patterns/` ([patterns/IDENTITY.md](patterns/IDENTITY.md) for naming/icons, [patterns/ANDROID.md](patterns/ANDROID.md) for Android chrome & screens) before building new apps or shared UI.
 3. Prefer copying or adapting tokens into the target project rather than introducing heavy cross-project dependencies.
